@@ -1,0 +1,107 @@
+import 'package:einstein_game/core/app_colors.dart';
+import 'package:einstein_game/core/botton_styles.dart';
+import 'package:einstein_game/core/count_errores.dart';
+import 'package:einstein_game/core/letrero_appbar_encolores.dart';
+import 'package:einstein_game/core/text_styles.dart';
+import 'package:einstein_game/preguntas_screen/instrucciones.dart';
+import 'package:einstein_game/preguntas_screen/resp_final_screen.dart';
+import 'package:flutter/material.dart';
+
+class SuspensoScreen extends StatefulWidget {
+  const SuspensoScreen({super.key});
+
+  @override
+  State<SuspensoScreen> createState() => _SuspensoScreenState();
+}
+
+class _SuspensoScreenState extends State<SuspensoScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.primary,
+      appBar: AppBar(
+        backgroundColor: AppColors.primary,
+        automaticallyImplyLeading: false,
+        title: Center(child: (GradientText())),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.only(top: 40.0, right: 10, left: 10),
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.blueGrey,
+            borderRadius: BorderRadius.circular(25),
+          ),
+          height: 700,
+          width: 600,
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(right: 10.0, left: 10),
+                child: Text(
+                  'Lo siento\n\n No superaste muchas preguntas correctamente',
+                  style: TextStyles.bodyText6,
+                  textAlign: TextAlign.center,
+                ),
+              ),
+              Spacer(),
+              Padding(
+                padding: const EdgeInsets.only(right: 10.0, left: 10),
+                child: Text(
+                  'Tu puntuacion fue de:\n\n ${puntFinal().toString()}/10',
+                  style: TextStyles.bodyText6,
+                  textAlign: TextAlign.center,
+                ),
+              ),
+              Spacer(),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10.0),
+                child: Row(
+                  children: [
+                    Spacer(),
+                    ElevatedButton(
+                      onPressed: () {
+                        resetGlobal();
+                        Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const Instrucciones(),
+                          ),
+                          (Route<dynamic> route) =>
+                              false, // elimina todas las pantallas anteriores
+                        );
+                      },
+                      style: ButtonStyles4.elevatedButtonStyle4(),
+                      child: Text(
+                        'Volver \na jugar',
+                        style: TextStyles.bodyText,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    Spacer(),
+                    ElevatedButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => RespFinalScreen(),
+                          ),
+                        );
+                      },
+                      style: ButtonStyles5.elevatedButtonStyle5(),
+                      child: Text(
+                        'Ver\nRespuestas',
+                        style: TextStyles.bodyText,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    Spacer(),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
